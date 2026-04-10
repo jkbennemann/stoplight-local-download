@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Downloaded docs (user-generated output)
+output/
+test-output/
+test-meta/
+test-multi/
+
+# Navigator and RAG output
+navigator.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

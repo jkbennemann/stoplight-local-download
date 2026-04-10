@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Stoplight Documentation Downloader — CLI wrapper
+# Usage: ./stoplight download <url> -o ./output
+#        ./stoplight nav ./output
+#        ./stoplight rag ./output
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# Check if node_modules exists
+if [ ! -d "$SCRIPT_DIR/node_modules" ]; then
+  echo "First run detected. Installing dependencies..."
+  cd "$SCRIPT_DIR" && npm install && npx playwright install chromium
+fi
+
+exec npx --prefix "$SCRIPT_DIR" tsx "$SCRIPT_DIR/src/index.ts" "$@"
